@@ -1,0 +1,24 @@
+[package]
+name = "sortphotos"
+version = "0.1.0"
+edition = "2021"
+description = "A CLI tool that organizes photos into a YYYY/MM folder structure by copying (never moving) and skipping true duplicates."
+license = "MIT"
+readme = "README.md"
+
+[[bin]]
+name = "sortphotos"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+walkdir = "2.5"
+kamadak-exif = "0.5"
+blake3 = "1.5"
+chrono = "0.4"
+anyhow = "1.0"
+indicatif = "0.17"
+
+[profile.release]
+opt-level = 3
+lto = true
